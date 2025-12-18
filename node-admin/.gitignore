@@ -1,0 +1,18 @@
+# Node backend specific
+
+# Logs
+logs
+*.log
+
+# Node modules
+node_modules/
+
+# Build
+dist/
+build/
+
+# Runtime files (根据你项目实际情况修改)
+tmp/
+temp/
+uploads/
+storage/

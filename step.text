@@ -1,0 +1,37 @@
+1.创建express项目  express (项目名称)  没有安装脚手架需要提前安全安装脚手架 npm install express-generator -g
+2.进入项目   npm install 安装依赖
+3.npm start 启动项目  127.0.0.1:3000 (默认端口号)  热更新npm install nodemon  "start": "nodemon app.js" 
+
+需求： 先处理登陆注册，携带token，登陆页面使用粒子库，还有验证码 
+node默认端口localhost:3000   http://localhost:3000/users  需要在前端设置代理解决跨域问题 在vite.config.ts   
+请求 /nodeapi/users 时，实际会被转发到 http://127.0.0.1:3000/users   后端接口会默认带上127....
+给登陆页面添加particles.js粒子库  待完成
+
+数据库
+添加一个数据库名为admin 表名users的用户表 有ID 帐号 密码 邮箱 性别 年龄 兴趣 是否结婚
+在routes文件下编写接口  然后需要先引入mysql2连接数据库  接口写好后需要在app.js使用,
+
+token
+注册成功后跳转login进行登陆，登陆成功需要携带一个token
+处理token问题  流程 第一次登陆的时候获取一个token,接下来每个去请求都带上这个token ,后台验证token是否正确,正确则返回数据,不正确则返回错误信息,错误则返回登陆界面
+exrpess下的创建一个util文件夹，专门用于处理token验证问题 JWT文件  jsonwebtoken(token认证)
+每次接口请求都要去验证token是否最新，但又不可能在每个接口下面书写，这时候我们需要在app.js文件写一个中间件拦截器，用于登陆都要获取新的token
+前端也需要对token进行处理，配置axios拦截器  axios文件下  每次把响应的token保存，请求则带上去后端进行验证。token过期,清除token返回登录页面 axios需要在main文件注册
+
+
+
+使用假数据库
+5.使用apipost进行接口测试,跨域前端需设置反向代理
+5.设计数据库ceshi_user表,id唯一 帐号唯一 密码加密和年纪和重复 创建表的时候需要设计好
+7.处理token问题  流程 第一次登陆的时候获取一个token,接下来每个去请求都带上这个token ,后台验证token是否正确,正确则返回数据,不正确则返回错误信息,错误则返回登陆界面
+8.由于每次都要带上token ,所以需要设置一个中间件, 钱后端在每次请求之前验证token是否正确,再去放行
+9.后端下载jsonwebtoken包  npm install jsonwebtoken --save (token加密) 在util公共文件创建JWT.js文件
+10.路由文件引入JWT.js文件使用,并在每次请求成功之前 生成我们的token 并且设置header头里面带过去
+11.登陆接口都要带上token 然后在app.js设置拦截器 如果是登陆就放行 , 否则拿到前端传过来的token进行验证,没过期就更新,过期返回401
+12,前端需要在axios拦截器每一次请求添加token在头部 并且监听新的请求token存到本地
+
+
+
+
+1.创建vue3项目   使用生成目录文件 npm install mddir -g  输出mddir生目录文件
+HomeView组件使用pinia的持久化数据
